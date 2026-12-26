@@ -14,6 +14,8 @@ On Linux or macOS, use `./gradlew --no-daemon clean build`. To isolate downloads
 
 The output is **`build/libs/rpgcore-0.1.0.jar`**. Gradle resolves three compile-only mods through Modrinth Maven. The JAR does not include them.
 
+The JAR contains `META-INF/LICENSE` and `META-INF/THIRD_PARTY.md`. When sharing a binary, provide the matching [GPL v3](LICENSE) Corresponding Source, including the build scripts. Keep the notices with both distributions.
+
 ## Automated checks
 
 Use `.\gradlew.bat check` or `./gradlew check` to run the same model checks without assembling a JAR. Each name below is also a Gradle task.

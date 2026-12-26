@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Guard activation logic based on Epic Fight 21.17.3.1, Copyright (C) 2023 Epic Fight Team.
+// MC RPG Core (2026-12-26): target the packet entity instead of the observing player.
+// See THIRD_PARTY.md for the upstream handler and source.
+
 package com.mcrpg.core.mixin;
 
 import net.minecraft.world.entity.Entity;

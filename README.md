@@ -44,8 +44,10 @@ Development has concluded at the prototype stage.
 
 The runtime checks preceded a localization change to the sheathed-state message. The full equipment flow, combat, multiplayer synchronization, player persistence across reconnects, death recovery and revival remain unverified on this build. Schema 2 metadata can be decoded, but its affix effects are inactive.
 
-## Distribution
+## License and distribution
 
-The build resolves external mods separately. No third-party mod binaries are included. No project license has been selected. See [Third-party software](THIRD_PARTY.md) for the integration and redistribution constraints.
+You may redistribute and modify MC RPG Core under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). It is provided without warranty.
+
+The build resolves external mods separately. Their binaries and assets are excluded from the JAR. See [Third-party software](THIRD_PARTY.md) for credits, license notices and the scope of the Epic Fight integration.
 
 *Unofficial Minecraft mod. Neither Mojang nor Microsoft approves, endorses or maintains this project.*

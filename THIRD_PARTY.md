@@ -22,11 +22,11 @@ Gradle obtains these exact builds from [Modrinth Maven](https://support.modrinth
 
 The equipment model, transfer checks and persistence code live in `com.mcrpg.core`. Epic Fight supplies the underlying combat implementation. These are the closest integration points with its version-specific code.
 
-- [GuardActivationMixin](src/main/java/com/mcrpg/core/mixin/GuardActivationMixin.java) replaces the guard activation branch of `EpicFightClientBoundPayloadHandler.handleSetSkillContainerValue`. It follows the upstream activate/deactivate logic but resolves the guarder from the packet entity ID. Treat this as a potential adaptation of the handler when reviewing attribution.
+- [GuardActivationMixin](src/main/java/com/mcrpg/core/mixin/GuardActivationMixin.java) replaces the guard activation branch of `EpicFightClientBoundPayloadHandler.handleSetSkillContainerValue`. The activation and deactivation logic is based on [Epic Fight 21.17.3.1 source](https://cdn.modrinth.com/data/vu3NZ5Ma/versions/8HHhJt6i/epic-fight-21.17.3.1-mc1.21.1-neoforge-sources.jar), Copyright (C) 2023 Epic Fight Team, under GNU GPL v3. MC RPG Core resolves the guarder from the packet entity ID so observers see the correct player raise their weapon.
 - [SkillChangeAuthorization](src/main/java/com/mcrpg/core/combat/SkillChangeAuthorization.java) enforces server-side conditions related to `SkillBookScreen` and `SkillEditScreen`. Valid requests continue to Epic Fight's own mutation handler.
 - [EquipmentAnimation](src/main/java/com/mcrpg/core/equipment/EquipmentAnimation.java) filters requests before `EpicFightServerBoundPayloadHandler.handleAnimatorControl`. [SheathedEquipmentLayers](src/main/java/com/mcrpg/core/client/equipment/SheathedEquipmentLayers.java) integrates with `PPlayerRenderer` and patched layers. The renderer uses installed item models. No Epic Fight textures, models or animation files are shipped here.
 
-No upstream Java source files or dependency JARs are bundled in the mod. This alone does not determine the licensing obligations of a tightly coupled integration. Review any adaptations, applicable notices and the terms for distributing a combined work before publishing source or binaries. Check asset permissions separately. No additional permission is implied by these links.
+Install Epic Fight separately. Its asset license is distinct from its code license. MC RPG Core grants no rights to redistribute Epic Fight assets or Minecraft game files.
 
 ## Build tooling
 
@@ -34,4 +34,4 @@ No upstream Java source files or dependency JARs are bundled in the mod. This al
 
 ## Project license
 
-The current mod metadata reserves all rights. No public license for MC RPG Core has been selected. Third-party notices apply to their respective components.
+MC RPG Core is licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). Third-party components, including the Gradle wrapper, retain their own licenses and copyright notices. Relative links to source files and the dependency manifest refer to the source distribution.
