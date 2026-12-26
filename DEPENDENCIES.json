@@ -1,0 +1,33 @@
+{
+  "minecraft": "1.21.1",
+  "java": 21,
+  "neoForge": "21.1.219",
+  "gradle": "9.2.1",
+  "modDevGradle": "2.0.148",
+  "requiredOnBothSides": [
+    {
+      "name": "PlayerRevive",
+      "version": "2.1.2",
+      "filename": "PlayerRevive_NEOFORGE_v2.1.2_mc1.21.1.jar",
+      "sha256": "bb0f482c43156e9fbdea8e6309c707c62f301d673e5e5e5b268315d0b9272276",
+      "url": "https://cdn.modrinth.com/data/ABIMzABM/versions/LS7UoW1b/PlayerRevive_NEOFORGE_v2.1.2_mc1.21.1.jar",
+      "maven": "maven.modrinth:ABIMzABM:LS7UoW1b"
+    },
+    {
+      "name": "CreativeCore",
+      "version": "2.13.50",
+      "filename": "CreativeCore_NEOFORGE_v2.13.50_mc1.21.1.jar",
+      "sha256": "d07f802239ab6b9b7fb1c7cc0ce607540d34efb4584bc27eebb9d6bd153522d6",
+      "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/v1GIKf4i/CreativeCore_NEOFORGE_v2.13.50_mc1.21.1.jar",
+      "maven": "maven.modrinth:OsZiaDHq:v1GIKf4i"
+    },
+    {
+      "name": "Epic Fight",
+      "version": "21.17.3.1",
+      "filename": "epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+      "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+      "url": "https://cdn.modrinth.com/data/vu3NZ5Ma/versions/8HHhJt6i/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+      "maven": "maven.modrinth:vu3NZ5Ma:8HHhJt6i"
+    }
+  ]
+}

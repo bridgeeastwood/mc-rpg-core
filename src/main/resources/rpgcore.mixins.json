@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_21",
+  "package": "com.mcrpg.core.mixin",
+  "mixins": ["CombatStateAccess", "GearDurabilityMixin", "EquipmentSlotMixin", "EquipmentArmorSlotMixin", "EquipmentArmorStandMixin", "EquipmentArmorUseMixin", "EquipmentArmorDispenserMixin", "EquipmentArmorDispenseHelperMixin", "EquipmentDropMixin", "EquipmentInventoryMixin", "EquipmentPacketMixin", "EquipmentModeMixin", "EquipmentEpicIngressMixin", "DeathPlayerMixin", "DeathPlayerListAccess", "StaminaPayloadValidationMixin", "StaminaAuthorityMixin", "SkillChangeAuthorizationMixin"],
+  "client": ["GuardActivationMixin", "EquipmentClientModeMixin", "EquipmentClientAutoModeMixin", "EquipmentVanillaHandsMixin", "EquipmentEpicHandsMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

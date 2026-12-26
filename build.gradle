@@ -1,0 +1,61 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+group = 'com.mcrpg.core'
+version = '0.1.0'
+base.archivesName = 'rpgcore'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.219'
+    mods {
+        rpgcore { sourceSet sourceSets.main }
+    }
+}
+
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // Provided by the player's and server's mods directories.
+    compileOnly 'maven.modrinth:vu3NZ5Ma:8HHhJt6i' // Epic Fight
+    compileOnly 'maven.modrinth:ABIMzABM:LS7UoW1b' // PlayerRevive
+    compileOnly 'maven.modrinth:OsZiaDHq:v1GIKf4i' // CreativeCore
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('processResources') {
+    def metadata = [modVersion: project.version]
+    inputs.properties(metadata)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(metadata)
+    }
+}
+
+// ModDev attaches Minecraft to main. The checks use its NBT and network codecs.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
+
+// These are executable model checks. No game process or test engine is required.
+tasks.named('test') { enabled = false }
+[
+    checkProgressionState: 'progression.ProgressionStateCheck',
+    checkEquipmentMove: 'equipment.EquipmentMoveCheck',
+    checkItemIdentity: 'item.ItemIdentityCheck'
+].each { taskName, entryPoint ->
+    def modelCheck = tasks.register(taskName, JavaExec) {
+        group = 'verification'
+        workingDir = layout.buildDirectory.get().asFile
+        dependsOn testClasses
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = "com.mcrpg.core.${entryPoint}"
+    }
+    tasks.named('check') { dependsOn modelCheck }
+}

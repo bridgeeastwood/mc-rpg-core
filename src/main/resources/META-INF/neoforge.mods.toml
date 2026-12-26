@@ -1,0 +1,47 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="rpgcore"
+version="${modVersion}"
+displayName="MC RPG Core"
+description="Server-authoritative RPG equipment, progression and combat integration for Minecraft."
+
+[[mixins]]
+config="rpgcore.mixins.json"
+
+[[dependencies.rpgcore]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.rpgcore]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.219]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.rpgcore]]
+modId="epicfight"
+type="required"
+versionRange="[21.17.3.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.rpgcore]]
+modId="playerrevive"
+type="required"
+versionRange="[2.1.2]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.rpgcore]]
+modId="creativecore"
+type="required"
+versionRange="[2.13.50]"
+ordering="NONE"
+side="BOTH"
